@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visible Localement — Rayan Nefoussi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #362417;
+    --teal-light: #92817A;
+    --teal-pale: #F1DABF;
+    --navy: #000500;
+    --navy-light: #1A0E08;
+    --white: #FFFBFF;
+    --gray: #6B5C54;
+    --gray-light: #F1DABF;
+    --text: #000500;
+    --border: #E0C8A8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(146, 129, 122, 0.2);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(146, 129, 122, 0.3);
+    animation: pulse 6s ease-in-out infinite 1s;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.6; }
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(54, 36, 23, 0.15);
+    border: 1px solid rgba(146, 129, 122, 0.35);
+    color: var(--teal-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-title-accent {
+    color: var(--teal-light);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: rgba(250, 250, 248, 0.55);
+    font-weight: 300;
+    margin-top: 12px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 480px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(250, 250, 248, 0.8);
+    line-height: 1.5;
+  }
+
+  .benefit-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--teal);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .benefit-icon::after {
+    content: '';
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .hero-form {
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  input::placeholder { color: rgba(255,255,255,0.3); }
+
+  input:focus {
+    border-color: var(--teal);
+    background: rgba(54, 36, 23, 0.08);
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-arrow {
+    width: 18px;
+    height: 18px;
+    border-right: 2px solid white;
+    border-top: 2px solid white;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  .btn-primary:hover .btn-arrow {
+    transform: rotate(45deg) translate(2px, -2px);
+  }
+
+  .form-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* Hero Right — Book mockup */
+  .hero-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .book-mockup {
+    width: 300px;
+    height: 420px;
+    background: linear-gradient(135deg, #362417 0%, #000500 100%);
+    border-radius: 4px 16px 16px 4px;
+    position: relative;
+    box-shadow:
+      -8px 0 0 rgba(0,0,0,0.3),
+      -16px 8px 40px rgba(0,0,0,0.5),
+      0 20px 60px rgba(0,0,0,0.4);
+    animation: float 4s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+
+  .book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .book-content {
+    padding: 32px 28px 28px 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .book-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--teal-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .book-title-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .book-title-accent-text {
+    color: var(--teal-light);
+    font-style: italic;
+    display: block;
+  }
+
+  .book-desc {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    margin-top: 12px;
+    flex: 1;
+  }
+
+  .book-leviers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .levier-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .levier-num {
+    width: 16px;
+    height: 16px;
+    background: rgba(146, 129, 122, 0.25);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: var(--teal-light);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .book-author {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .book-deco {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(146, 129, 122, 0.25);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--teal);
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .stat {
+    text-align: center;
+    color: white;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    color: var(--navy);
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ===== LEVIERS ===== */
+  .leviers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .levier-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .levier-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .levier-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(54, 36, 23, 0.15);
+    border-color: rgba(14, 140, 125, 0.3);
+  }
+
+  .levier-card:hover::before { transform: scaleX(1); }
+
+  .levier-card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: rgba(54, 36, 23, 0.12);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .levier-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .levier-card-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials {
+    background: var(--navy);
+    padding: 100px 80px;
+    overflow: hidden;
+  }
+
+  .testimonials-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonials .section-label { color: var(--teal-light); }
+  .testimonials .section-title { color: var(--white); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+  }
+
+  .testimonial-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    color: #92817A;
+    line-height: 0.6;
+    margin-bottom: 20px;
+    opacity: 0.6;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #92817A, #362417);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .testimonial-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .testimonial-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+  }
+
+  .stars {
+    color: var(--teal-light);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--teal-pale);
+    padding: 100px 80px;
+  }
+
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-avatar {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 360px;
+    background: linear-gradient(135deg, #362417 0%, #000500 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 96px;
+    color: rgba(255,255,255,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-avatar::after {
+    content: 'RN';
+    position: absolute;
+    font-size: 120px;
+    color: rgba(14,140,125,0.2);
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+  }
+
+  .about-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .about-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .about-body {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .tag {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* ===== CTA FINAL ===== */
+  .cta-final {
+    background: var(--navy);
+    padding: 120px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    border-radius: 50%;
+    border: 1px solid rgba(146, 129, 122, 0.1);
+  }
+
+  .cta-final::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(146, 129, 122, 0.15);
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 48px;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .cta-form input {
+    text-align: center;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ===== SUCCESS MESSAGE ===== */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: rgba(54, 36, 23, 0.15);
+    border: 1px solid rgba(146, 129, 122, 0.35);
+    border-radius: 8px;
+    color: var(--teal-light);
+    font-size: 14px;
+    margin-top: 16px;
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    .stats-bar { padding: 20px 32px; flex-wrap: wrap; gap: 20px; }
+    section { padding: 60px 32px; }
+    .leviers-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .about { padding: 60px 32px; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-avatar { max-width: 200px; }
+    .cta-final { padding: 80px 32px; }
+    footer { padding: 24px 32px; flex-direction: column; gap: 12px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .testimonials { padding: 60px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0; max-width: none;">
+  <div class="hero-left">
+    <div class="hero-badge">Livre blanc gratuit — 2026</div>
+
+    <h1 class="hero-title">
+      Visible
+      <span class="hero-title-accent">Localement</span>
+    </h1>
+
+    <p class="hero-subtitle">7 leviers pour générer des leads qualifiés sans budget pub — à l'ère des AI Overviews et du nouveau Google.</p>
+
+    <div class="hero-benefits">
+      <div class="benefit">
+        <div class="benefit-icon"></div>
+        <span>Comprendre ce qui a changé en 2026 et pourquoi vos anciennes stratégies ne marchent plus</span>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"></div>
+        <span>Appliquer 7 leviers testés sur de vraies PME parisiennes avec un plan d'action sur 90 jours</span>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"></div>
+        <span>Dominer votre zone géographique sans agence, sans budget publicitaire, sans jargon</span>
+      </div>
+    </div>
+
+    <div class="hero-form">
+      <form onsubmit="handleSubmit(event, 'hero-success')">
+        <div class="form-group">
+          <div class="form-row">
+            <input type="text" placeholder="Votre prénom" required>
+            <input type="email" placeholder="Votre email" required>
+          </div>
+          <button type="submit" class="btn-primary">
+            Je télécharge le livre blanc gratuitement
+            <span class="btn-arrow"></span>
+          </button>
+        </div>
+      </form>
+      <p class="form-note">Aucun spam. Désinscription en un clic. RGPD.</p>
+      <div class="success-msg" id="hero-success">
+        ✓ &nbsp; Votre livre blanc arrive dans votre boîte mail dans quelques secondes !
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-mockup">
+      <div class="book-spine"></div>
+      <div class="book-deco"></div>
+      <div class="book-content">
+        <div class="book-label">Livre blanc · ESD 2026</div>
+        <div class="book-title-text">
+          Visible
+          <span class="book-title-accent-text">Localement</span>
+        </div>
+        <div class="book-desc">7 leviers pour générer des leads qualifiés sans budget pub à l'ère des AI Overviews</div>
+        <div class="book-leviers">
+          <div class="levier-item"><div class="levier-num">1</div>Définir sa zone d'attaque</div>
+          <div class="levier-item"><div class="levier-num">2</div>Maîtriser Google Business Profile</div>
+          <div class="levier-item"><div class="levier-num">3</div>Transformer les clients en avis</div>
+          <div class="levier-item"><div class="levier-num">4</div>Construire son autorité locale</div>
+          <div class="levier-item"><div class="levier-num">5</div>Écrire pour les humains et les IA</div>
+          <div class="levier-item"><div class="levier-num">6</div>Le minimum technique</div>
+          <div class="levier-item"><div class="levier-num">7</div>Mesurer et itérer</div>
+        </div>
+        <div class="book-author">Rayan Nefoussi · ESD Mastère E-Business</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">26</span>
+    <span class="stat-label">pages de méthode terrain</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-num">7</span>
+    <span class="stat-label">leviers actionnables</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-num">4</span>
+    <span class="stat-label">cas clients réels</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat">
+    <span class="stat-num">0€</span>
+    <span class="stat-label">budget requis</span>
+  </div>
+</div>
+
+<!-- LEVIERS -->
+<section>
+  <div class="section-label">La méthode</div>
+  <h2 class="section-title">7 leviers pour dominer votre zone locale</h2>
+  <p class="section-body">Chaque levier renforce les autres. Activer trois leviers à 100% vaut mieux que cocher les sept à 30%.</p>
+
+  <div class="leviers-grid">
+    <div class="levier-card">
+      <div class="levier-card-num">01</div>
+      <div class="levier-card-title">Définir sa vraie zone d'attaque</div>
+      <div class="levier-card-desc">L'erreur que font 9 PME sur 10 : viser trop large. Google récompense les entreprises qui dominent un territoire restreint.</div>
+    </div>
+    <div class="levier-card">
+      <div class="levier-card-num">02</div>
+      <div class="levier-card-title">Maîtriser sa fiche Google Business Profile</div>
+      <div class="levier-card-desc">Votre fiche est désormais plus importante que votre site. C'est elle que les AI Overviews citent en priorité.</div>
+    </div>
+    <div class="levier-card">
+      <div class="levier-card-num">03</div>
+      <div class="levier-card-title">Transformer ses clients en machine à avis</div>
+      <div class="levier-card-desc">Un SMS 48h après une prestation peut changer votre classement en 3 mois. Sans tomber dans le piège du review gating.</div>
+    </div>
+    <div class="levier-card">
+      <div class="levier-card-num">04</div>
+      <div class="levier-card-title">Construire son autorité locale</div>
+      <div class="levier-card-desc">Le levier que personne ne fait, donc celui qui paie. Cohérence NAP, backlinks locaux, mentions de marque.</div>
+    </div>
+    <div class="levier-card">
+      <div class="levier-card-num">05</div>
+      <div class="levier-card-title">Écrire pour les humains, Google et les IA</div>
+      <div class="levier-card-desc">En 2026, votre contenu doit être compris par trois lecteurs simultanément — dont ChatGPT et Perplexity.</div>
+    </div>
+    <div class="levier-card">
+      <div class="levier-card-num">06</div>
+      <div class="levier-card-title">Le minimum technique à verrouiller</div>
+      <div class="levier-card-desc">HTTPS, mobile, vitesse, schema LocalBusiness. Cinq fondamentaux qui font 80% du résultat technique.</div>
+    </div>
+    <div class="levier-card" style="grid-column: span 1;">
+      <div class="levier-card-num">07</div>
+      <div class="levier-card-title">Mesurer et itérer sans s'épuiser</div>
+      <div class="levier-card-desc">5 KPI et une revue de 15 min par mois. Pas 20 tableaux de bord — 5 indicateurs qui suffisent vraiment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Témoignages</div>
+    <h2 class="section-title">Ce qu'ils disent de Rayan</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Rayan a travaillé avec nous sur le SEO de notre site. Ce qui m'a marquée, c'est sa façon d'aborder les choses : il prend le temps de comprendre avant d'agir. Son livre blanc reflète exactement cette façon de travailler — c'est concret, ancré dans le terrain, et ça parle aux dirigeants sans les noyer dans le jargon.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">HC</div>
+          <div>
+            <div class="testimonial-name">Houyem Chine</div>
+            <div class="testimonial-role">Gérante, Parapharmacie Chine — Tunisie</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Ce qui distingue Rayan des autres étudiants que j'ai encadrés, c'est qu'il transforme vraiment ce qu'il apprend en quelque chose d'utile. Son livre blanc sur le SEO local en est la meilleure preuve : ce n'est pas un exercice académique, c'est une méthode construite à partir de cas réels.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SS</div>
+          <div>
+            <div class="testimonial-name">Sam Saied</div>
+            <div class="testimonial-role">Dirigeant, L'Aapise — Paris</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about">
+  <div class="about-inner">
+    <div class="about-avatar"></div>
+    <div>
+      <div class="about-tag">L'auteur</div>
+      <h2 class="about-title">Rayan Nefoussi</h2>
+      <p class="about-body">J'ai grandi à Paris et c'est ici que j'ai construit mon parcours dans le digital. Trois ans à Epitech m'ont appris à raisonner comme un développeur — comprendre comment les sites sont construits, lire le code, anticiper les problèmes techniques.</p>
+      <p class="about-body">À l'École Supérieure du Digital, j'ai découvert le SEO local. Ce qui m'a accroché : c'est un domaine où la technique sert directement un résultat mesurable — faire sonner un téléphone, remplir un agenda.</p>
+      <p class="about-body">Ce livre blanc synthétise 18 mois de missions terrain sur des PME parisiennes.</p>
+      <div class="about-tags">
+        <span class="tag">Epitech 2021–2024</span>
+        <span class="tag">ESD Mastère E-Business</span>
+        <span class="tag">SEO local</span>
+        <span class="tag">Screaming Frog</span>
+        <span class="tag">Google Business Profile</span>
+        <span class="tag">Paris</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="cta-inner">
+    <h2 class="cta-title">Prêt à dominer votre zone locale ?</h2>
+    <p class="cta-body">Téléchargez le livre blanc gratuitement. 26 pages, 7 leviers, un plan d'action sur 90 jours. Aucune carte bancaire requise.</p>
+    <form class="cta-form" onsubmit="handleSubmit(event, 'cta-success')">
+      <input type="text" placeholder="Votre prénom" required>
+      <input type="email" placeholder="Votre email professionnel" required>
+      <button type="submit" class="btn-primary">
+        Je télécharge gratuitement
+        <span class="btn-arrow"></span>
+      </button>
+      <p class="form-note">Aucun spam. Désinscription en un clic.</p>
+    </form>
+    <div class="success-msg" id="cta-success">
+      ✓ &nbsp; Votre livre blanc arrive dans votre boîte mail !
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Visible Localement</div>
+  <div class="footer-note">© 2026 Rayan Nefoussi — ESD Mastère E-Business · Tous droits réservés</div>
+</footer>
+
+<script>
+function handleSubmit(e, successId) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('.btn-primary');
+  btn.textContent = '⏳ Envoi en cours...';
+  btn.disabled = true;
+  setTimeout(() => {
+    form.style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }, 1200);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.levier-card, .testimonial-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
